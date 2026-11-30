@@ -1,636 +1,1121 @@
 <!DOCTYPE html>
-<html lang="en">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QE9R90G2DR"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-QE9R90G2DR');
-</script>
+<html lang="en" data-theme="dark">
 
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QE9R90G2DR"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-QE9R90G2DR');
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohamed Elbauomy - Software Tester</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts for better typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="description"
+        content="Mohamed Elbauomy — Software Tester & QA Specialist with 2+ years of experience helping companies ship reliable web, mobile, dashboard, and API products with fewer production bugs.">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#05070C">
+    <script>
+        (function () {
+            var theme = 'dark';
+            try {
+                var stored = localStorage.getItem('theme');
+                if (stored === 'light' || stored === 'dark') theme = stored;
+            } catch (_) { }
+            document.documentElement.setAttribute('data-theme', theme);
+            var cs = document.querySelector('meta[name="color-scheme"]');
+            if (cs) cs.content = theme;
+            var tc = document.querySelector('meta[name="theme-color"]');
+            if (tc) tc.content = theme === 'light' ? '#F3F6FB' : '#05070C';
+        })();
+    </script>
+    <title>Mohamed Elbauomy — Software Tester &amp; QA Specialist</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070C'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%233B82F6' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23F8FAFC'%3EME%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 
 <body>
-    <!-- Header with Navigation -->
-    <header class="header">
-        <nav class="nav">
-            <div class="nav-brand">
-                <h1>Mohamed Elbauomy</h1>
-                <span class="job-title">Software Tester</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ═══════════ Header ═══════════ -->
+    <header class="header" id="header">
+        <nav class="nav container" aria-label="Primary">
+            <a href="#home" class="nav-brand">
+                <span class="brand-cube" aria-hidden="true">ME</span>
+                <span class="brand-meta">
+                    <span class="brand-name">Mohamed Elbauomy</span>
+                    <span class="brand-sub">Software QA Specialist</span>
+                </span>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#value" class="nav-link">How I Help</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Capabilities</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
                 <li><a href="#certificates" class="nav-link">Certificates</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
-                <i class="fas fa-moon"></i>
-            </button>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme"
+                    title="Toggle dark/light mode">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <a href="assets/Mohamed_Elbauomy_CV.pdf" download="Mohamed_Elbauomy_CV.pdf"
+                    class="btn btn-glass btn-sm nav-cv" data-cv-download>
+                    <i class="fas fa-download"></i>
+                    <span>CV</span>
+                </a>
+                <a href="#contact" class="btn btn-primary btn-sm nav-cta">
+                    <span>Let Me Help</span>
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
             </div>
         </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">Hi, I'm Mohamed Elbauomy</h1>
-                <h2 class="hero-subtitle">Software Tester & Quality Assurance Specialist</h2>
-                <p class="hero-description">
-                    Passionate about ensuring software quality through comprehensive testing strategies. I specialize in both manual and automated testing to deliver
-                    <br>.exceptional user experiences
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-secondary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="profile-photo-hero">
-                    <img src="images/myphoto_cutout.png" alt="Mohamed Elbauomy - Software Tester" class="hero-profile-img" fetchpriority="high">
-                </div>
-            </div>
-        </div>
-    </section>
+    <main>
+        <!-- ═══════════ Hero (Interactive 3D Stage) ═══════════ -->
+        <section id="home" class="hero">
+            <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+            <div class="hero-vignette" aria-hidden="true"></div>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-image">
-                    <div class="profile-photo">
-                        <img src="images/myphoto.jpeg" alt="Mohamed Elbauomy" class="about-profile-img">
+            <div class="container hero-container">
+                <div class="hero-content" data-reveal>
+                    <div class="availability-badge">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Available for Full-Time &amp; Freelance QA Roles</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Protect your releases with <span class="title-gradient">Precision Manual &amp; API QA.</span>
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        I'm <strong>Mohamed Elbauomy</strong> — a Software Tester specializing in
+                        <span class="role-rotator" id="roleRotator">Manual &amp; Exploratory QA</span>.
+                        I help product teams catch costly defects before launch, speed up developer fixes with
+                        crystal-clear bug reports, and deliver seamless web and mobile experiences.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="assets/Mohamed_Elbauomy_CV.pdf" download="Mohamed_Elbauomy_CV.pdf"
+                            class="btn btn-primary btn-3d" data-cv-download>
+                            <i class="fas fa-file-arrow-down"></i>
+                            <span>Download CV</span>
+                        </a>
+                        <a href="#value" class="btn btn-glass btn-3d">
+                            <span>See How I Help Teams</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="hero-socials">
+                        <a href="https://www.linkedin.com/in/mohamed-elbauomy-958aa1221" target="_blank"
+                            rel="noopener noreferrer" class="social-pill">
+                            <i class="fab fa-linkedin-in"></i> LinkedIn
+                        </a>
+                        <a href="https://github.com/mohamedalbayoumi" target="_blank" rel="noopener noreferrer"
+                            class="social-pill">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://wa.me/201099747280" target="_blank" rel="noopener noreferrer"
+                            class="social-pill">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+
+                    <div class="hero-kpis">
+                        <div class="kpi-box">
+                            <div class="kpi-num"><span class="stat-num" data-count="2">2</span><span
+                                    class="kpi-accent">+</span></div>
+                            <span class="kpi-label">Years Experience</span>
+                        </div>
+                        <div class="kpi-box">
+                            <div class="kpi-num"><span class="stat-num" data-count="7">7</span><span
+                                    class="kpi-accent">+</span></div>
+                            <span class="kpi-label">Products Tested</span>
+                        </div>
+                        <div class="kpi-box">
+                            <div class="kpi-num"><span class="stat-num" data-count="16">16</span></div>
+                            <span class="kpi-label">Certificates</span>
+                        </div>
                     </div>
                 </div>
-                <div class="about-text">
-                    <h3>Software Testing Professional</h3>
-                    <p>
-                        I’m Mohamed Albayoumi, a Software Tester with a strong focus on manual testing for web and
-                        mobile applications. I help teams deliver high-quality software by identifying issues early and
-                        ensuring products meet both user and business expectations.
-                    </p>
-                    <p>
-                        I have hands-on experience creating test cases, writing test scenarios, and reporting bugs
-                        clearly and effectively. I’m familiar with SDLC, STLC, and Agile workflows, collaborating
-                        closely with developers, product owners, and stakeholders to ensure smooth sprints and on-time
-                        deliveries.
-                    </p>
-                    <p>
-                        Currently, I’m expanding my skills in automation, performance, and API testing, aiming to become
-                        a well-rounded QA engineer who can contribute to every stage of software development.
-                    </p>
-                    <div class="skills">
-                        <h4>Key Skills:</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Manual Testing</span>
-                            <span class="skill-tag">Automation Testing</span>
-                            <span class="skill-tag">Selenium</span>
-                            <span class="skill-tag">API Testing</span>
-                            <span class="skill-tag">Mobile Testing</span>
-                            <span class="skill-tag">Performance Testing</span>
-                            <span class="skill-tag">Test Planning</span>
-                            <span class="skill-tag">Bug Reporting</span>
-                            <span class="skill-tag">AI Fluency</span>
+
+                <!-- True Multi-Layer 3D Depth Portrait Stage -->
+                <div class="hero-visual" data-reveal data-delay="120">
+                    <div class="stage-3d" data-tilt-3d data-tilt-max="10">
+                        <div class="stage-glare" aria-hidden="true"></div>
+                        <div class="stage-grid" aria-hidden="true"></div>
+                        <div class="stage-orb stage-orb-1" aria-hidden="true"></div>
+                        <div class="stage-orb stage-orb-2" aria-hidden="true"></div>
+
+                        <div class="stage-header depth-layer-1">
+                            <div class="stage-dots" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="stage-status">
+                                <i class="fas fa-circle-check"></i> RELEASE READY QA
+                            </span>
+                        </div>
+
+                        <div class="stage-portrait-wrap depth-layer-2">
+                            <img src="images/myphoto_cutout.png"
+                                alt="Mohamed Elbauomy — Software Tester & QA Specialist" class="stage-portrait"
+                                fetchpriority="high">
+                        </div>
+
+                        <!-- Floating Z-Depth Value Cards -->
+                        <div class="float-card float-card-top depth-layer-3">
+                            <span class="float-icon float-icon-green"><i class="fas fa-shield-halved"></i></span>
+                            <div>
+                                <strong>Fewer Production Bugs</strong>
+                                <span>Web · Mobile · API</span>
+                            </div>
+                        </div>
+
+                        <div class="float-card float-card-bottom depth-layer-3">
+                            <span class="float-icon float-icon-blue"><i class="fas fa-bolt"></i></span>
+                            <div>
+                                <strong>Faster Dev Fixes</strong>
+                                <span>Reproducible Bug Reports</span>
+                            </div>
+                        </div>
+
+                        <div class="stage-footer depth-layer-1">
+                            <span class="stage-tag">Manual QA</span>
+                            <span class="stage-tag">Postman API</span>
+                            <span class="stage-tag">STLC</span>
+                            <span class="stage-tag">Agile</span>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-slider-container">
-                <div class="projects-track">
-                    <!-- Project 1 -->
-                    <div class="project-card">
-                        <div class="project-image">
-                            <i class="fas fa-mobile-alt"></i>
+        <!-- ═══════════ Business Value / Benefits for Companies ═══════════ -->
+        <section id="value" class="section section-surface">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-eyebrow">01 / Value for Your Company</span>
+                    <h2 class="section-title">What your team gains working with me</h2>
+                    <p class="section-desc">Strong manual and API QA does far more than find bugs—it reduces rework
+                        costs, protects customer trust, and keeps engineering sprints moving smoothly.</p>
+                </div>
+
+                <div class="value-grid">
+                    <article class="glass-panel value-card" data-tilt-3d data-tilt-max="6" data-reveal>
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="value-top depth-pop">
+                            <span class="value-icon value-icon-emerald"><i class="fas fa-piggy-bank"></i></span>
+                            <span class="value-outcome">Lower Fix Costs</span>
                         </div>
-                        <div class="project-content">
-                            <h3>E-commerce Mobile App Testing</h3>
-                            <p>
-                                Comprehensive testing of a mobile e-commerce application including user authentication,
-                                payment processing, and inventory management features. Implemented automated test suites
-                                that reduced testing time by 60%.
-                            </p>
-                            <div class="project-tags">
-                                <span class="project-tag">Mobile Testing</span>
-                                <span class="project-tag">Automation</span>
+                        <h3>Catch Defects Before They Reach Customers</h3>
+                        <p>Fixing a bug during sprint testing is dramatically cheaper than handling production hotfixes,
+                            rollbacks, and angry support tickets. I test requirements, edge cases, and real user flows
+                            early so critical issues never slip into live releases.</p>
+                        <ul class="value-bullets">
+                            <li><i class="fas fa-check"></i> Early requirement &amp; acceptance-criteria review</li>
+                            <li><i class="fas fa-check"></i> Negative, boundary, and real-world edge-case passes</li>
+                        </ul>
+                    </article>
 
+                    <article class="glass-panel value-card" data-tilt-3d data-tilt-max="6" data-reveal data-delay="80">
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="value-top depth-pop">
+                            <span class="value-icon value-icon-blue"><i class="fas fa-gauge-high"></i></span>
+                            <span class="value-outcome">Faster Dev Turnaround</span>
+                        </div>
+                        <h3>Actionable Bug Reports Developers Love</h3>
+                        <p>Vague bug tickets waste hours of engineering time. Every defect I file comes with exact
+                            reproduction steps, screenshots/videos, expected vs. actual results, Postman API payloads,
+                            and clear severity—so developers fix issues on the first pass.</p>
+                        <ul class="value-bullets">
+                            <li><i class="fas fa-check"></i> Zero back-and-forth with reproducible steps</li>
+                            <li><i class="fas fa-check"></i> Frontend UI + backend API root-cause clues</li>
+                        </ul>
+                    </article>
+
+                    <article class="glass-panel value-card" data-tilt-3d data-tilt-max="6" data-reveal data-delay="120">
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="value-top depth-pop">
+                            <span class="value-icon value-icon-cyan"><i class="fas fa-star"></i></span>
+                            <span class="value-outcome">Higher User Retention</span>
+                        </div>
+                        <h3>Protect Revenue &amp; App Store Ratings</h3>
+                        <p>A broken login, failed payment, or confusing dashboard drives users straight to competitors.
+                            I think like a real customer across iOS, Android, and web—catching both functional bugs and
+                            UX friction that hurt conversion and retention.</p>
+                        <ul class="value-bullets">
+                            <li><i class="fas fa-check"></i> End-to-end checkout, auth, and core journey validation</li>
+                            <li><i class="fas fa-check"></i> UX &amp; usability quality checks backed by UX training
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="glass-panel value-card" data-tilt-3d data-tilt-max="6" data-reveal data-delay="180">
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="value-top depth-pop">
+                            <span class="value-icon value-icon-slate"><i class="fas fa-rocket"></i></span>
+                            <span class="value-outcome">Day-One Impact</span>
+                        </div>
+                        <h3>Smooth Sprints &amp; Predictable Releases</h3>
+                        <p>With 2+ years of hands-on testing across 7+ live products plus Agile, Project Management, and
+                            AI fluency credentials, I integrate seamlessly into your sprint rhythm—delivering structured
+                            test coverage and reliable sign-off without heavy hand-holding.</p>
+                        <ul class="value-bullets">
+                            <li><i class="fas fa-check"></i> Fluent in Agile, Scrum, SDLC &amp; STLC workflows</li>
+                            <li><i class="fas fa-check"></i> AI-assisted test scenario planning for broader coverage
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="value-banner glass-panel" data-reveal>
+                    <div class="value-banner-text">
+                        <span class="banner-badge"><i class="fas fa-circle-check"></i> Ready to Contribute
+                            Immediately</span>
+                        <h3>Need a dependable QA Specialist who guards your product quality from sprint one?</h3>
+                    </div>
+                    <a href="#contact" class="btn btn-primary btn-3d">
+                        <span>Discuss Your Team's Needs</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ About & 3D Quality Gate Console ═══════════ -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-eyebrow">02 / About &amp; Methodology</span>
+                    <h2 class="section-title">How I deliver consistent quality every sprint</h2>
+                    <p class="section-desc">Structured human judgment, thorough manual exploration, and methodical
+                        Postman API verification—built for real-world product teams.</p>
+                </div>
+
+                <div class="about-layout">
+                    <div class="glass-panel bio-panel" data-tilt-3d data-tilt-max="4" data-reveal>
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <span class="panel-kicker">Profile Summary</span>
+                        <h3>Manual Software Tester &amp; API QA Specialist</h3>
+                        <p>
+                            I'm <strong>Mohamed Elbauomy</strong>, a Software Tester with <strong>2+ years of hands-on
+                                experience</strong> testing web dashboards, e-commerce flows, and mobile applications. I
+                            help companies ship confident releases by spotting defects and usability gaps early in the
+                            development cycle.
+                        </p>
+                        <p>
+                            My core focus is <strong>manual testing and API testing</strong>: turning business
+                            requirements into clear test cases and test scenarios, running thorough functional,
+                            regression, and exploratory passes, validating REST endpoints in <strong>Postman</strong>,
+                            and reporting bugs with precision.
+                        </p>
+                        <p>
+                            I collaborate closely with developers, product owners, and stakeholders inside <strong>SDLC,
+                                STLC, and Agile</strong> workflows—and leverage modern <strong>AI tools</strong> to
+                            speed up test case design, edge-case discovery, and clear QA documentation.
+                        </p>
+
+                        <div class="bio-pillars">
+                            <div class="pillar">
+                                <i class="fas fa-layer-group"></i>
+                                <div>
+                                    <strong>End-to-End Manual Scope</strong>
+                                    <span>Mobile Apps, Web Dashboards &amp; REST APIs</span>
+                                </div>
+                            </div>
+                            <div class="pillar">
+                                <i class="fas fa-handshake"></i>
+                                <div>
+                                    <strong>Team-First Communication</strong>
+                                    <span>Clear priorities for Devs, PMs &amp; Stakeholders</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Project 3 -->
-                    <div class="project-card">
-                        <div class="project-image">
-                            <i class="fab fa-postman"></i>
-                        </div>
-                        <div class="project-content">
-                            <h3>API Testing Framework Development</h3>
-                            <p>
-                                Built a comprehensive API testing framework using Postman and Newman for continuous
-                                integration. Created reusable test collections that improved API testing efficiency by
-                                70%.
-                            </p>
-                            <div class="project-tags">
-                                <span class="project-tag">API Testing</span>
-                                <span class="project-tag">Postman</span>
-                                <span class="project-tag">CI/CD</span>
+                    <!-- 3D Perspective Quality Gate & STLC Panel -->
+                    <div class="qa-console-wrap" data-reveal data-delay="120">
+                        <div class="qa-console" data-tilt-3d data-tilt-max="6">
+                            <div class="panel-glare" aria-hidden="true"></div>
+
+                            <div class="console-bar">
+                                <div class="stage-dots" aria-hidden="true">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <span class="console-title">release-checklist.qa — STLC</span>
+                                <span class="console-pill"><i class="fas fa-check"></i> Verified</span>
+                            </div>
+
+                            <div class="console-checks">
+                                <div class="check-row">
+                                    <span class="check-badge"><i class="fas fa-check"></i></span>
+                                    <div class="check-info">
+                                        <strong>01. Requirements &amp; Risk Analysis</strong>
+                                        <span>Catching spec gaps &amp; edge cases before development</span>
+                                    </div>
+                                    <span class="check-status">PASS</span>
+                                </div>
+                                <div class="check-row">
+                                    <span class="check-badge"><i class="fas fa-check"></i></span>
+                                    <div class="check-info">
+                                        <strong>02. Test Planning &amp; Case Design</strong>
+                                        <span>Structured smoke, functional, boundary &amp; regression cases</span>
+                                    </div>
+                                    <span class="check-status">PASS</span>
+                                </div>
+                                <div class="check-row">
+                                    <span class="check-badge"><i class="fas fa-check"></i></span>
+                                    <div class="check-info">
+                                        <strong>03. Manual, Mobile &amp; Postman API Execution</strong>
+                                        <span>Real-device testing, dashboard flows &amp; API contract checks</span>
+                                    </div>
+                                    <span class="check-status">PASS</span>
+                                </div>
+                                <div class="check-row">
+                                    <span class="check-badge"><i class="fas fa-check"></i></span>
+                                    <div class="check-info">
+                                        <strong>04. Defect Triage, Retest &amp; Sign-Off</strong>
+                                        <span>Clear bug reports, fix verification &amp; release readiness</span>
+                                    </div>
+                                    <span class="check-status">READY</span>
+                                </div>
+                            </div>
+
+                            <div class="console-footer">
+                                <span><i class="fas fa-clipboard-check"></i> Coverage: Manual · API · Regression</span>
+                                <span class="console-metric">0 Blockers</span>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
 
-                    <!-- Project: Moaawn -->
-                    <div class="project-card">
-                        <div class="project-image">
-                            <i class="fas fa-laptop-code"></i>
+        <!-- ═══════════ Capabilities / Skills ═══════════ -->
+        <section id="skills" class="section section-surface">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-eyebrow">03 / QA Capabilities</span>
+                    <h2 class="section-title">Focused Skills That Drive Product Quality</h2>
+                    <p class="section-desc">Specialized in manual testing, API validation, cross-platform user flows,
+                        and Agile collaboration.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="glass-panel skill-card" data-tilt-3d data-tilt-max="6" data-reveal>
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="skill-head depth-pop">
+                            <span class="skill-icon"><i class="fas fa-clipboard-check"></i></span>
+                            <div>
+                                <h3>Manual &amp; Exploratory QA</h3>
+                                <span>Finding issues users would hit first</span>
+                            </div>
                         </div>
-                        <div class="project-content">
+                        <ul class="skill-chips">
+                            <li>Manual Testing</li>
+                            <li>Exploratory Testing</li>
+                            <li>Test Planning</li>
+                            <li>Test Case Design</li>
+                            <li>Smoke &amp; Regression</li>
+                            <li>Bug Reporting &amp; Triage</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel skill-card" data-tilt-3d data-tilt-max="6" data-reveal data-delay="80">
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="skill-head depth-pop">
+                            <span class="skill-icon skill-icon-cyan"><i class="fas fa-server"></i></span>
+                            <div>
+                                <h3>API Testing &amp; Data Integrity</h3>
+                                <span>Verifying backend behavior with Postman</span>
+                            </div>
+                        </div>
+                        <ul class="skill-chips">
+                            <li>REST API Testing</li>
+                            <li>Postman Collections</li>
+                            <li>Status &amp; Schema Checks</li>
+                            <li>Auth &amp; Token Validation</li>
+                            <li>Negative Payload Testing</li>
+                            <li>UI-to-API Consistency</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel skill-card" data-tilt-3d data-tilt-max="6" data-reveal data-delay="160">
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="skill-head depth-pop">
+                            <span class="skill-icon skill-icon-green"><i class="fas fa-mobile-screen"></i></span>
+                            <div>
+                                <h3>Web, Mobile &amp; Dashboards</h3>
+                                <span>End-to-end platform coverage</span>
+                            </div>
+                        </div>
+                        <ul class="skill-chips">
+                            <li>Mobile App Testing (iOS / Android)</li>
+                            <li>Admin Dashboard Testing</li>
+                            <li>E-Commerce &amp; Payments</li>
+                            <li>Cross-Browser QA</li>
+                            <li>Responsive Layout Checks</li>
+                            <li>UX &amp; Usability Review</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel skill-card" data-tilt-3d data-tilt-max="6" data-reveal data-delay="240">
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="skill-head depth-pop">
+                            <span class="skill-icon skill-icon-slate"><i class="fas fa-microchip"></i></span>
+                            <div>
+                                <h3>Agile Delivery &amp; AI-Assisted QA</h3>
+                                <span>Modern speed &amp; team alignment</span>
+                            </div>
+                        </div>
+                        <ul class="skill-chips">
+                            <li>SDLC &amp; STLC</li>
+                            <li>Agile &amp; Scrum</li>
+                            <li>Project Management (Mini PMP)</li>
+                            <li>AI-Assisted Test Design</li>
+                            <li>Claude &amp; Prompting</li>
+                            <li>Stakeholder Reporting</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ Projects ═══════════ -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-eyebrow">04 / Featured Work</span>
+                    <h2 class="section-title">Products Tested &amp; Quality Outcomes</h2>
+                    <p class="section-desc">Real-world mobile apps, web dashboards, and API validation projects where
+                        thorough QA protected release quality.</p>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Filter projects" data-reveal>
+                    <button class="filter-btn active" type="button" data-filter="all"
+                        aria-pressed="true">All Projects (7)</button>
+                    <button class="filter-btn" type="button" data-filter="api" aria-pressed="false">API
+                        Testing</button>
+                    <button class="filter-btn" type="button" data-filter="dashboard"
+                        aria-pressed="false">Dashboards &amp; Web</button>
+                    <button class="filter-btn" type="button" data-filter="mobile"
+                        aria-pressed="false">Mobile Apps</button>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+                    <article class="glass-panel project-card project-highlight" data-category="mobile api" data-tilt-3d
+                        data-tilt-max="6" data-reveal>
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="project-top depth-pop">
+                            <span class="project-icon"><i class="fas fa-cart-shopping"></i></span>
+                            <span class="project-badge badge-emerald">Featured Project</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-index">01 · E-COMMERCE MOBILE QA</span>
+                            <h3>E-Commerce Mobile App Testing</h3>
+                            <p>Executed comprehensive manual testing across user authentication, cart &amp; checkout
+                                flows, payment processing, and inventory updates—catching critical purchase blockers
+                                prior to release.</p>
+                        </div>
+                        <div class="project-metric depth-pop">
+                            <i class="fas fa-shield-halved"></i>
+                            <span>Protected critical <strong>checkout &amp; payment</strong> flows</span>
+                        </div>
+                        <div class="project-tags">
+                            <span>Manual Testing</span>
+                            <span>Mobile QA</span>
+                            <span>Payments Flow</span>
+                            <span>Bug Reporting</span>
+                        </div>
+                    </article>
+
+                    <article class="glass-panel project-card project-highlight" data-category="api" data-tilt-3d
+                        data-tilt-max="6" data-reveal data-delay="80">
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="project-top depth-pop">
+                            <span class="project-icon"><i class="fas fa-diagram-project"></i></span>
+                            <span class="project-badge badge-emerald">Featured Project</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-index">02 · POSTMAN API VALIDATION</span>
+                            <h3>Structured API Testing Suite</h3>
+                            <p>Organized reusable Postman collections and environment variables to manually verify REST
+                                endpoints, authentication tokens, edge-case inputs, and response payloads across sprint
+                                builds.</p>
+                        </div>
+                        <div class="project-metric depth-pop">
+                            <i class="fas fa-arrow-trend-up"></i>
+                            <span>Faster, repeatable <strong>endpoint verification</strong></span>
+                        </div>
+                        <div class="project-tags">
+                            <span>API Testing</span>
+                            <span>Postman</span>
+                            <span>REST Validation</span>
+                            <span>Defect Triage</span>
+                        </div>
+                    </article>
+
+                    <article class="glass-panel project-card" data-category="dashboard mobile api" data-tilt-3d
+                        data-tilt-max="6" data-reveal>
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="project-top depth-pop">
+                            <span class="project-icon"><i class="fas fa-laptop-code"></i></span>
+                            <span class="project-badge">Dashboard &amp; Mobile</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-index">03 · PRODUCT QA</span>
                             <h3>Moaawn</h3>
-                            <p>
-                                Testing of the dashboard and mobile app using manual testing, bug reporting, and API
-                                checking.
-                            </p>
-                            <div class="project-tags">
-                                <span class="project-tag">Manual Testing</span>
-                                <span class="project-tag">Mobile Testing</span>
-                                <span class="project-tag">Dashboard Testing</span>
-                                <span class="project-tag">API Testing</span>
-                                <span class="project-tag">Bug Reporting</span>
-                            </div>
+                            <p>End-to-end manual testing of the management dashboard and mobile app, verifying API data
+                                consistency and documenting reproducible defect reports for rapid developer fixes.</p>
                         </div>
-                    </div>
+                        <div class="project-tags">
+                            <span>Manual QA</span>
+                            <span>Dashboard</span>
+                            <span>Mobile</span>
+                            <span>API Checks</span>
+                        </div>
+                    </article>
 
-                    <!-- Project: Qaumha -->
-                    <div class="project-card">
-                        <div class="project-image">
-                            <i class="fas fa-mobile-alt"></i>
+                    <article class="glass-panel project-card" data-category="mobile api" data-tilt-3d data-tilt-max="6"
+                        data-reveal data-delay="60">
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="project-top depth-pop">
+                            <span class="project-icon"><i class="fas fa-mobile-screen-button"></i></span>
+                            <span class="project-badge">Mobile QA</span>
                         </div>
-                        <div class="project-content">
+                        <div class="project-body">
+                            <span class="project-index">04 · MOBILE APPLICATION</span>
                             <h3>Qaumha</h3>
-                            <p>
-                                Mobile application testing involving manual tests, bug reporting, and API verification.
-                            </p>
-                            <div class="project-tags">
-                                <span class="project-tag">Manual Testing</span>
-                                <span class="project-tag">Mobile Testing</span>
-                                <span class="project-tag">API Testing</span>
-                                <span class="project-tag">Bug Reporting</span>
-                            </div>
+                            <p>Structured manual mobile application QA covering user journeys, API verification, UI edge
+                                cases, and crisp defect documentation across sprint releases.</p>
                         </div>
-                    </div>
+                        <div class="project-tags">
+                            <span>Manual QA</span>
+                            <span>Mobile</span>
+                            <span>API Verification</span>
+                            <span>Bug Triage</span>
+                        </div>
+                    </article>
 
-                    <!-- Project: Octobay -->
-                    <div class="project-card">
-                        <div class="project-image">
-                            <i class="fas fa-mobile-alt"></i>
+                    <article class="glass-panel project-card" data-category="mobile api" data-tilt-3d data-tilt-max="6"
+                        data-reveal data-delay="120">
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="project-top depth-pop">
+                            <span class="project-icon"><i class="fas fa-ship"></i></span>
+                            <span class="project-badge">Mobile QA</span>
                         </div>
-                        <div class="project-content">
+                        <div class="project-body">
+                            <span class="project-index">05 · MOBILE APPLICATION</span>
                             <h3>Octobay</h3>
-                            <p>
-                                Manual testing of the mobile app, including bug reporting and API checks.
-                            </p>
-                            <div class="project-tags">
-                                <span class="project-tag">Manual Testing</span>
-                                <span class="project-tag">Mobile Testing</span>
-                                <span class="project-tag">API Testing</span>
-                                <span class="project-tag">Bug Reporting</span>
-                            </div>
+                            <p>Thorough manual testing of core mobile workflows paired with backend API payload
+                                validation and full defect lifecycle verification.</p>
                         </div>
-                    </div>
+                        <div class="project-tags">
+                            <span>Manual QA</span>
+                            <span>Mobile</span>
+                            <span>API Checks</span>
+                            <span>Regression</span>
+                        </div>
+                    </article>
 
-                    <!-- Project: Tech -->
-                    <div class="project-card">
-                        <div class="project-image">
-                            <i class="fas fa-desktop"></i>
+                    <article class="glass-panel project-card" data-category="dashboard mobile api" data-tilt-3d
+                        data-tilt-max="6" data-reveal>
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="project-top depth-pop">
+                            <span class="project-icon"><i class="fas fa-desktop"></i></span>
+                            <span class="project-badge">Dashboard &amp; Mobile</span>
                         </div>
-                        <div class="project-content">
-                            <h3>Tech</h3>
-                            <p>
-                                Comprehensive testing of dashboard and mobile app. Involved manual testing, bug
-                                reporting,
-                                and API validation.
-                            </p>
-                            <div class="project-tags">
-                                <span class="project-tag">Manual Testing</span>
-                                <span class="project-tag">Mobile Testing</span>
-                                <span class="project-tag">Dashboard Testing</span>
-                                <span class="project-tag">API Testing</span>
-                                <span class="project-tag">Bug Reporting</span>
-                            </div>
+                        <div class="project-body">
+                            <span class="project-index">06 · PRODUCT QA</span>
+                            <h3>Techy</h3>
+                            <p>Cross-surface manual testing of web admin dashboards and mobile apps, verifying user
+                                permissions, workflows, and API contracts before each production push.</p>
                         </div>
-                    </div>
+                        <div class="project-tags">
+                            <span>Manual QA</span>
+                            <span>Dashboard</span>
+                            <span>Mobile</span>
+                            <span>API Validation</span>
+                        </div>
+                    </article>
 
-                    <!-- Project: Balcony -->
-                    <div class="project-card">
-                        <div class="project-image">
-                            <i class="fas fa-laptop-code"></i>
+                    <article class="glass-panel project-card" data-category="dashboard mobile api" data-tilt-3d
+                        data-tilt-max="6" data-reveal data-delay="60">
+                        <div class="panel-glare" aria-hidden="true"></div>
+                        <div class="project-top depth-pop">
+                            <span class="project-icon"><i class="fas fa-building"></i></span>
+                            <span class="project-badge">Dashboard &amp; Mobile</span>
                         </div>
-                        <div class="project-content">
+                        <div class="project-body">
+                            <span class="project-index">07 · PRODUCT QA</span>
                             <h3>Balcony</h3>
-                            <p>
-                                Testing of the dashboard and mobile app using manual testing, bug reporting, and API
-                                checking.
-                            </p>
-                            <div class="project-tags">
-                                <span class="project-tag">Manual Testing</span>
-                                <span class="project-tag">Mobile Testing</span>
-                                <span class="project-tag">Dashboard Testing</span>
-                                <span class="project-tag">API Testing</span>
-                                <span class="project-tag">Bug Reporting</span>
+                            <p>Full-cycle manual verification of dashboard administration tools and mobile user
+                                experiences, ensuring API integrity and defect-free releases.</p>
+                        </div>
+                        <div class="project-tags">
+                            <span>Manual QA</span>
+                            <span>Dashboard</span>
+                            <span>Mobile</span>
+                            <span>API Checks</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ Certificates ═══════════ -->
+        <section id="certificates" class="section section-surface">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-eyebrow">05 / Verified Credentials</span>
+                    <h2 class="section-title">Certificates &amp; Training</h2>
+                    <p class="section-desc">16 verified credentials spanning manual &amp; API software testing, Agile
+                        delivery, project management, AI fluency, and UX fundamentals. Click any card to view
+                        full-screen.</p>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Filter certificates" data-reveal>
+                    <button class="filter-btn active" type="button" data-cert-filter="all"
+                        aria-pressed="true">All (16)</button>
+                    <button class="filter-btn" type="button" data-cert-filter="qa" aria-pressed="false">QA
+                        &amp; Testing (3)</button>
+                    <button class="filter-btn" type="button" data-cert-filter="agile"
+                        aria-pressed="false">Agile &amp; PM (5)</button>
+                    <button class="filter-btn" type="button" data-cert-filter="ai" aria-pressed="false">AI
+                        &amp; Prompting (6)</button>
+                    <button class="filter-btn" type="button" data-cert-filter="other"
+                        aria-pressed="false">UX &amp; Career (2)</button>
+                </div>
+
+                <div class="certificates-grid" id="certificatesGrid">
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="qa"
+                        data-src="images/Manual_testing.png" data-title="Manual Testing for Complete Beginners"
+                        data-issuer="Udemy · 23.5 Hours" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/Manual_testing.png" alt="Manual Testing for Complete Beginners — Udemy"
+                                loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Udemy · QA</span>
+                            <span class="cert-title">Manual Testing for Complete Beginners</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="qa"
+                        data-src="images/certificate-api-crash-course.png"
+                        data-title="API Crash Course: Create, Test &amp; Document APIs"
+                        data-issuer="Udemy · Nezam Academy · 3.5 Hours" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/certificate-api-crash-course.png"
+                                alt="API Crash Course: How to Create, Test, and Document your APIs — Udemy"
+                                loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Udemy · API Testing</span>
+                            <span class="cert-title">API Crash Course: Create &amp; Test APIs</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="qa"
+                        data-src="images/ccic.jpeg" data-title="Software Testing Training (72 Hours)"
+                        data-issuer="CCIC · Consulting of Computers &amp; Information Center" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/ccic.jpeg" alt="Software Testing Training — CCIC" loading="lazy"
+                                decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">CCIC · 72 Hours</span>
+                            <span class="cert-title">Software Testing Training</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="agile"
+                        data-src="images/certificate-agile-crash-course.png"
+                        data-title="Agile Crash Course for Beginners" data-issuer="Udemy · Nezam Academy · 2 Hours"
+                        data-reveal>
+                        <span class="cert-media">
+                            <img src="images/certificate-agile-crash-course.png"
+                                alt="Agile Crash Course for Beginners — Udemy" loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Udemy · Agile</span>
+                            <span class="cert-title">Agile Crash Course for Beginners</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="agile"
+                        data-src="images/certificate-agile-project-management.png" data-title="Agile Project Management"
+                        data-issuer="Yanfaa" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/certificate-agile-project-management.png"
+                                alt="Agile Project Management — Yanfaa" loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Yanfaa · Agile</span>
+                            <span class="cert-title">Agile Project Management</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="agile"
+                        data-src="images/certificate-scrum-master.png" data-title="How To Be A Scrum Master"
+                        data-issuer="Yanfaa" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/certificate-scrum-master.png" alt="How To Be A Scrum Master — Yanfaa"
+                                loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Yanfaa · Scrum</span>
+                            <span class="cert-title">How To Be A Scrum Master</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="agile"
+                        data-src="images/certificate-mini-pmp.png" data-title="Mini PMP — Project Management"
+                        data-issuer="Yanfaa" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/certificate-mini-pmp.png" alt="Mini PMP — Yanfaa" loading="lazy"
+                                decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Yanfaa · PM</span>
+                            <span class="cert-title">Mini PMP — Project Management</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="agile"
+                        data-src="images/certificate-project-management.png" data-title="Project Management"
+                        data-issuer="Yanfaa" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/certificate-project-management.png" alt="Project Management — Yanfaa"
+                                loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Yanfaa · PM</span>
+                            <span class="cert-title">Project Management Fundamentals</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="ai"
+                        data-src="images/certificate-ai-fluency-framework-foundations.png"
+                        data-title="AI Fluency: Framework &amp; Foundations" data-issuer="Anthropic" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/certificate-ai-fluency-framework-foundations.png"
+                                alt="AI Fluency: Framework &amp; Foundations — Anthropic" loading="lazy"
+                                decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Anthropic · AI</span>
+                            <span class="cert-title">AI Fluency: Framework &amp; Foundations</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="ai"
+                        data-src="images/certificate-claude-code-in-action.png" data-title="Claude Code in Action"
+                        data-issuer="Anthropic" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/certificate-claude-code-in-action.png"
+                                alt="Claude Code in Action — Anthropic" loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Anthropic · AI</span>
+                            <span class="cert-title">Claude Code in Action</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="ai"
+                        data-src="images/certificate-claude-code-101.png" data-title="Claude Code 101"
+                        data-issuer="Anthropic" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/certificate-claude-code-101.png" alt="Claude Code 101 — Anthropic"
+                                loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Anthropic · AI</span>
+                            <span class="cert-title">Claude Code 101</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="ai"
+                        data-src="images/certificate-claude-101.png" data-title="Claude 101" data-issuer="Anthropic"
+                        data-reveal>
+                        <span class="cert-media">
+                            <img src="images/certificate-claude-101.png" alt="Claude 101 — Anthropic" loading="lazy"
+                                decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Anthropic · AI</span>
+                            <span class="cert-title">Claude 101</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="ai"
+                        data-src="images/introduction-to-claude-cowork.png" data-title="Introduction to Claude Cowork"
+                        data-issuer="Anthropic" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/introduction-to-claude-cowork.png"
+                                alt="Introduction to Claude Cowork — Anthropic" loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Anthropic · AI</span>
+                            <span class="cert-title">Introduction to Claude Cowork</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="ai"
+                        data-src="images/chatgpt-for-everyone.png" data-title="ChatGPT for Everyone"
+                        data-issuer="Learn Prompting" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/chatgpt-for-everyone.png" alt="ChatGPT for Everyone — Learn Prompting"
+                                loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">Learn Prompting · AI</span>
+                            <span class="cert-title">ChatGPT for Everyone</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="other"
+                        data-src="images/ux-design-fundamentals.png" data-title="UX Design Fundamentals"
+                        data-issuer="ITI · Mahara-Tech" data-reveal>
+                        <span class="cert-media">
+                            <img src="images/ux-design-fundamentals.png" alt="UX Design Fundamentals — ITI Mahara-Tech"
+                                loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">ITI Mahara-Tech · UX</span>
+                            <span class="cert-title">UX Design Fundamentals</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cert-card" data-tilt-3d data-tilt-max="5" data-cert-cat="other"
+                        data-src="images/Gemini_Generated_Image_qabh35qabh35qabh.jpeg"
+                        data-title="ITIDA Gigs Freelance Training Program" data-issuer="ITIDA &amp; EYouth · 3 Months"
+                        data-reveal>
+                        <span class="cert-media">
+                            <img src="images/Gemini_Generated_Image_qabh35qabh35qabh.jpeg"
+                                alt="ITIDA Gigs Freelance Training Program" loading="lazy" decoding="async">
+                            <span class="cert-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                        </span>
+                        <span class="cert-body">
+                            <span class="cert-issuer">ITIDA · 3 Months</span>
+                            <span class="cert-title">ITIDA Gigs Freelance Program</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ Contact ═══════════ -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-eyebrow">06 / Contact</span>
+                    <h2 class="section-title">Let's ensure your next release ships flawlessly</h2>
+                    <p class="section-desc">Available for full-time Manual QA roles, freelance testing engagements, and
+                        product quality audits.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="glass-panel contact-card" data-reveal>
+                        <h3>Direct Channels</h3>
+                        <p class="contact-sub">Reach out directly on your preferred platform—I usually reply within 24
+                            hours.</p>
+
+                        <div class="contact-list">
+                            <div class="contact-row">
+                                <a href="mailto:mohamedelbauomy616@gmail.com" class="contact-row-link">
+                                    <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+                                    <span class="contact-meta">
+                                        <span class="contact-label">Email</span>
+                                        <span class="contact-value">mohamedelbauomy616@gmail.com</span>
+                                    </span>
+                                </a>
+                                <button type="button" class="copy-btn" id="copyEmailBtn"
+                                    data-copy="mohamedelbauomy616@gmail.com" aria-label="Copy email address"
+                                    title="Copy email">
+                                    <i class="far fa-copy"></i>
+                                </button>
                             </div>
+
+                            <a href="https://wa.me/201099747280" target="_blank" rel="noopener noreferrer"
+                                class="contact-row contact-row-hover">
+                                <span class="contact-icon"><i class="fab fa-whatsapp"></i></span>
+                                <span class="contact-meta">
+                                    <span class="contact-label">WhatsApp</span>
+                                    <span class="contact-value">+20 109 974 7280</span>
+                                </span>
+                                <i class="fas fa-arrow-up-right-from-square row-arrow"></i>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/mohamed-elbauomy-958aa1221" target="_blank"
+                                rel="noopener noreferrer" class="contact-row contact-row-hover">
+                                <span class="contact-icon"><i class="fab fa-linkedin-in"></i></span>
+                                <span class="contact-meta">
+                                    <span class="contact-label">LinkedIn</span>
+                                    <span class="contact-value">Mohamed Elbauomy</span>
+                                </span>
+                                <i class="fas fa-arrow-up-right-from-square row-arrow"></i>
+                            </a>
+
+                            <a href="https://github.com/mohamedalbayoumi" target="_blank" rel="noopener noreferrer"
+                                class="contact-row contact-row-hover">
+                                <span class="contact-icon"><i class="fab fa-github"></i></span>
+                                <span class="contact-meta">
+                                    <span class="contact-label">GitHub</span>
+                                    <span class="contact-value">@mohamedalbayoumi</span>
+                                </span>
+                                <i class="fas fa-arrow-up-right-from-square row-arrow"></i>
+                            </a>
+
+                            <a href="assets/Mohamed_Elbauomy_CV.pdf" download="Mohamed_Elbauomy_CV.pdf"
+                                class="contact-row contact-row-hover contact-row-cv" data-cv-download>
+                                <span class="contact-icon contact-icon-emerald"><i class="fas fa-file-pdf"></i></span>
+                                <span class="contact-meta">
+                                    <span class="contact-label">Resume / CV (PDF)</span>
+                                    <span class="contact-value">Download Mohamed_Elbauomy_CV.pdf</span>
+                                </span>
+                                <i class="fas fa-download row-arrow"></i>
+                            </a>
                         </div>
+                    </div>
+
+                    <div class="glass-panel contact-card" data-reveal data-delay="120">
+                        <form class="form" id="contactForm" action="https://formsubmit.co/mohamedelbauomy616@gmail.com"
+                            method="POST" novalidate>
+                            <div class="form-head">
+                                <h3>Send a Message</h3>
+                            </div>
+
+                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="formName">Your Name</label>
+                                    <input type="text" id="formName" name="name" placeholder="Jane Doe"
+                                        autocomplete="name" required>
+                                </div>
+                                <div class="field">
+                                    <label for="formEmail">Your Email</label>
+                                    <input type="email" id="formEmail" name="email" placeholder="jane@company.com"
+                                        autocomplete="email" required>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="formSubject">Subject</label>
+                                <input type="text" id="formSubject" name="subject"
+                                    placeholder="Manual QA Role / Testing Project">
+                            </div>
+
+                            <div class="field">
+                                <label for="formMessage">Message</label>
+                                <textarea id="formMessage" name="message" rows="5"
+                                    placeholder="Tell me about your product, testing scope, or opportunity..."
+                                    required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-3d btn-full" id="formSubmitBtn">
+                                <span>Send Message</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+
+                            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+                        </form>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Certificates Section -->
-    <section id="certificates" class="certificates">
-        <div class="container">
-            <h2 class="section-title">Certificates</h2>
-            <div class="certificates-grid">
-                <div class="certificate-card"
-                    onclick="openCertificate('images/PMP.png', 'Project Management Professional (PMP) Certificate')">
-                    <img src="images/PMP.png"
-                        alt="Project Management Professional (PMP) Certificate" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/Manual_testing.png', 'Manual Testing Certificate')">
-                    <img src="images/Manual_testing.png"
-                        alt="Manual Testing Certificate" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/certificate-mini-pmp.png', 'Mini PMP Certificate - Yanfaa')">
-                    <img src="images/certificate-mini-pmp.png"
-                        alt="Mini PMP Certificate - Yanfaa" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/certificate-agile-project-management.png', 'Agile Project Management Certificate')">
-                    <img src="images/certificate-agile-project-management.png"
-                        alt="Agile Project Management Certificate" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/certificate-claude-101.png', 'Claude 101 Certificate - Anthropic')">
-                    <img src="images/certificate-claude-101.png"
-                        alt="Claude 101 Certificate - Anthropic" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/certificate-project-management.png', 'Project Management Certificate')">
-                    <img src="images/certificate-project-management.png"
-                        alt="Project Management Certificate" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/certificate-claude-code-101.png', 'Claude Code 101 Certificate - Anthropic')">
-                    <img src="images/certificate-claude-code-101.png"
-                        alt="Claude Code 101 Certificate - Anthropic" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/certificate-scrum-master.png', 'Scrum Master Certificate')">
-                    <img src="images/certificate-scrum-master.png"
-                        alt="Scrum Master Certificate" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/certificate-claude-code-in-action.png', 'Claude Code in Action Certificate - Anthropic')">
-                    <img src="images/certificate-claude-code-in-action.png"
-                        alt="Claude Code in Action Certificate - Anthropic" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/introduction-to-claude-cowork.png', 'Introduction to Claude Cowork Certificate - Anthropic')">
-                    <img src="images/introduction-to-claude-cowork.png"
-                        alt="Introduction to Claude Cowork Certificate - Anthropic" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/certificate-ai-fluency-framework-foundations.png', 'AI Fluency: Framework &amp; Foundations Certificate - Anthropic')">
-                    <img src="images/certificate-ai-fluency-framework-foundations.png"
-                        alt="AI Fluency: Framework &amp; Foundations Certificate - Anthropic" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/chatgpt-for-everyone.png', 'ChatGPT for Everyone Certificate - Learn Prompting')">
-                    <img src="images/chatgpt-for-everyone.png"
-                        alt="ChatGPT for Everyone Certificate - Learn Prompting" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/ux-design-fundamentals.png', 'UX Design Fundamentals Certificate - Mahara-Tech')">
-                    <img src="images/ux-design-fundamentals.png"
-                        alt="UX Design Fundamentals Certificate - Mahara-Tech" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/Gemini_Generated_Image_qabh35qabh35qabh.jpeg', 'ITIDA Gigs Freelance Training Program Certificate - ITIDA &amp; EYouth')">
-                    <img src="images/Gemini_Generated_Image_qabh35qabh35qabh.jpeg"
-                        alt="ITIDA Gigs Freelance Training Program Certificate - ITIDA &amp; EYouth" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-                <div class="certificate-card"
-                    onclick="openCertificate('images/ccic.jpeg', 'Software Testing Training Course Certificate - CCIC')">
-                    <img src="images/ccic.jpeg"
-                        alt="Software Testing Training Course Certificate - CCIC" class="certificate-thumb">
-                    <div class="certificate-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Click to view</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Certificate Lightbox Modal -->
-        <div class="certificate-lightbox" id="certificateLightbox" onclick="closeLightbox()">
-            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-            <img src="" alt="Certificate" class="lightbox-img" id="lightboxImg" onclick="event.stopPropagation()">
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Let's Connect</h3>
-                    <p>
-                        I'm always interested in new opportunities and collaborations.
-                        Feel free to reach out if you'd like to discuss testing projects or opportunities.
-                    </p>
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <i class="fas fa-envelope"></i>
-                            <a href="mailto:mohamedelbauomy616@gmail.com">mohamedelbauomy616@gmail.com</a>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fab fa-whatsapp"></i>
-                            <a href="https://wa.me/201099747280" target="_blank">+20 109 974 7280</a>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fab fa-linkedin"></i>
-                            <a href="https://www.linkedin.com/in/mohamed-elbauomy-958aa1221?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-                                target="_blank">LinkedIn</a>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fab fa-github"></i>
-                            <a href="https://github.com/mohamedalbayoumi" target="_blank">GitHub</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <h3>Send a Message</h3>
-                    <form class="form">
-                        <div class="form-group">
-                            <input type="text" placeholder="Your Name" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Your Email" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea placeholder="Your Message" class="form-textarea" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
+    <!-- ═══════════ Footer ═══════════ -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2025 Mohamed Elbauomy. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#certificates">Certificates</a>
-                    <a href="#contact">Contact</a>
-                </div>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-cube brand-cube-sm" aria-hidden="true">ME</span>
+                <span>&copy; <span id="year"></span> Mohamed Elbauomy · Software Tester &amp; QA Specialist</span>
+            </div>
+            <div class="footer-links">
+                <a href="#value">How I Help</a>
+                <a href="#about">About</a>
+                <a href="#skills">Capabilities</a>
+                <a href="#projects">Projects</a>
+                <a href="#certificates">Certificates</a>
+                <a href="#contact">Contact</a>
             </div>
         </div>
     </footer>
 
-    <!-- JavaScript for mobile navigation -->
-    <script>
-        // Mobile navigation functionality
-        const hamburger = document.querySelector('.hamburger');
-        const navMenu = document.querySelector('.nav-menu');
-        const navLinks = document.querySelectorAll('.nav-link');
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
-        // Toggle mobile menu
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
+    <!-- Certificate Lightbox -->
+    <dialog class="lightbox" id="certificateLightbox" closedby="any" aria-labelledby="lightboxTitle">
+        <div class="lightbox-dialog">
+            <div class="lightbox-header">
+                <div class="lightbox-meta">
+                    <h1 id="lightboxTitle"></h1>
+                    <span id="lightboxIssuer"></span>
+                </div>
+                <div class="lightbox-controls">
+                    <span class="lightbox-counter" id="lightboxCounter"></span>
+                    <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="Previous certificate">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="Next certificate">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="lightbox-btn" data-lightbox-close aria-label="Close" autofocus>
+                        <i class="fas fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="lightbox-stage">
+                <img alt="" id="lightboxImg" class="lightbox-img">
+            </div>
+        </div>
+    </dialog>
 
-        // Close mobile menu when clicking on a link
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
-
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            }
-        });
-
-        // Smooth scrolling for navigation links
-        navLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = link.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
-
-                if (targetSection) {
-                    const headerHeight = document.querySelector('.header').offsetHeight;
-                    const targetPosition = targetSection.offsetTop - headerHeight;
-
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Header background on scroll
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('.header');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-
-        // Form submission handling
-        const contactForm = document.querySelector('.form');
-        if (contactForm) {
-            contactForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-
-                // Get form data
-                const formData = new FormData(contactForm);
-                const name = contactForm.querySelector('input[type="text"]').value;
-                const email = contactForm.querySelector('input[type="email"]').value;
-                const message = contactForm.querySelector('textarea').value;
-
-                // Basic validation
-                if (!name || !email || !message) {
-                    alert('Please fill in all fields');
-                    return;
-                }
-
-                // Email validation
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(email)) {
-                    alert('Please enter a valid email address');
-                    return;
-                }
-
-                // Simulate form submission (replace with actual form handling)
-                alert('Thank you for your message! I will get back to you soon.');
-                contactForm.reset();
-            });
-        }
-
-        // Theme Toggle Functionality
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = themeToggle.querySelector('i');
-
-        // Always start website in light mode on load
-        document.documentElement.setAttribute('data-theme', 'light');
-        themeIcon.classList.replace('fa-sun', 'fa-moon');
-
-        // Toggle theme on click
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-
-            if (currentTheme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                themeIcon.classList.replace('fa-sun', 'fa-moon');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                themeIcon.classList.replace('fa-moon', 'fa-sun');
-            }
-        });
-
-
-        // Project Slider Logic
-        const projectsTrack = document.querySelector('.projects-track');
-        if (projectsTrack) {
-            // Clone the projects to create an infinite loop effect
-            const projects = Array.from(projectsTrack.children);
-            projects.forEach(project => {
-                const clone = project.cloneNode(true);
-                projectsTrack.appendChild(clone);
-            });
-        }
-
-        // Certificate Lightbox
-        function openCertificate(src, alt) {
-            event.stopPropagation();
-            const lightbox = document.getElementById('certificateLightbox');
-            const lightboxImg = document.getElementById('lightboxImg');
-            lightboxImg.src = src;
-            lightboxImg.alt = alt;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            const lightbox = document.getElementById('certificateLightbox');
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        // Close lightbox with Escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            }
-        });
-    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js?v=7"></script>
 </body>
-
 
 </html>
