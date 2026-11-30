@@ -1133,12 +1133,6 @@ img {
     background: var(--subtle);
 }
 
-.console-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
-    color: var(--text-secondary);
-}
-
 .console-pill {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.68rem;
